@@ -1,0 +1,46 @@
+{
+  "name": "pi-extension-ugoal",
+  "version": "0.1.0",
+  "description": "UGoal: keep Pi running toward a user goal with recovery, verification, and continuation loops.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "ugoal",
+    "agent"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-agent-core": "*",
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@mariozechner/pi-ai": {
+      "optional": true
+    },
+    "@mariozechner/pi-agent-core": {
+      "optional": true
+    },
+    "@mariozechner/pi-coding-agent": {
+      "optional": true
+    },
+    "typebox": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@mariozechner/pi-coding-agent": "^0.73.1",
+    "@types/node": "^25.9.1",
+    "typescript": "^5.0.0"
+  }
+}
