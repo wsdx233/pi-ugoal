@@ -843,17 +843,18 @@ export default function (pi: ExtensionAPI) {
 	pi.on("before_agent_start", (event, ctx) => {
 		if (!enabled()) return;
 		const prompt = event.prompt.trim();
+		const wasExtensionInput = lastInputWasExtension;
 		const suppressed = suppressGoalPrompts.delete(event.prompt) || suppressGoalPrompts.delete(prompt);
-		if (pendingDirectGoal && !lastInputWasExtension && !suppressed) {
+		if (pendingDirectGoal && !wasExtensionInput && !suppressed) {
 			startGoal(prompt || pendingDirectGoal, ctx);
 		}
 		pendingDirectGoal = undefined;
-		lastInputWasExtension = false;
 
 		// Fallback for modes where the input event may not have fired for an initial direct prompt.
-		if (!state?.active && prompt && !prompt.startsWith("/") && !suppressed) {
+		if (!state?.active && prompt && !prompt.startsWith("/") && !suppressed && !wasExtensionInput) {
 			startGoal(prompt, ctx);
 		}
+		lastInputWasExtension = false;
 
 		if (!state?.active || TERMINAL_STATUSES.has(state.status)) return;
 		updateStatus(ctx);
